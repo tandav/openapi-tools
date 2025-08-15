@@ -1,0 +1,8 @@
+include:
+  - project: 'selfhosted/selfhosted'
+    ref: master
+    file: '/gitlab/ci-templates/deploy.yml'
+
+build:
+  tags:
+    - u61

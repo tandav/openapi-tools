@@ -1,0 +1,8 @@
+version: '3'
+dotenv:
+  - .env
+
+tasks:
+  default:
+    desc: 'Run the application.'
+    cmd: uv run uvicorn src.__main__:app --reload
