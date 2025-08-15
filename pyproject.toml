@@ -1,0 +1,71 @@
+[project]
+name = "rss-webui"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "httpx",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.30.0",
+    "python-dotenv>=1.1.1",
+]
+
+# ==============================================================================
+
+[tool.ruff]
+target-version = "py312"
+line-length = 250
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+#    "B",    # bugbear      [TEMPORARY DISABLED]
+#    "BLE",  # blind exceptions [TEMPORARY DISABLED]
+    "E",    # pycodestyle errors
+    "ERA",  # eradicate ("Found commented-out code")
+    "F",    # flakes
+#    "I",    # isort        [TEMPORARY DISABLED]
+    "INT",  # flake8-gettext
+#    "PTH",  # flake8-use-pathlib   [TEMPORARY DISABLED]
+    "S",    # flake8-bandit
+#    "SIM",     # flake8-simplify   [TEMPORARY DISABLED]
+    "T20",  # flake8-print
+    "TID",  # flake8-tidy-imports
+    "W",    # pycodestyle-warning (???)
+]
+
+ignore = [
+    "B008",     # [TEMPORARY DISABLED]
+    "E266",     # Too many leading '#' for block comment
+    "E501",     # [TEMPORARY DISABLED] Line too long issue
+    "S701",     # [TEMPORARY DISABLED]
+    "ERA001",
+]
+
+unfixable = [
+    "ERA",      # do not autoremove commented out code !!!
+    "T201",     # do not autoremove prints !!!
+]
+
+[tool.ruff.format]
+quote-style = "single"      # Prefer single quotes over double quotes.
+
+[tool.ruff.lint.isort]
+force-single-line = true
+lines-after-imports = 2
+
+# ==============================================================================
+
+[tool.autopep8]
+ignore="E501,E701"
+recursive = true
+aggressive = 3
+
+# ==============================================================================
